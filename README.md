@@ -21,7 +21,7 @@ Needs Node.js 20 or later.
    claude --dangerously-load-development-channels plugin:agentic-ui@agentic-ui
    ```
 
-2. Run `/agentic-ui:pair`. With the Agentic UI toolbar in your app (`npm run dev`), click **Connect Claude** on its bar, enter the code and click **Pair**. With the Chrome extension, enter it in the extension's settings, under your localhost site. You pair once per project.
+2. Run `/agentic-ui:pair`. With the Agentic UI toolbar in your app ([`@agentic-ui-dev-tool/toolbar`](https://www.npmjs.com/package/@agentic-ui-dev-tool/toolbar), `npm run dev`), click **Pair agent** on its bar, enter the code and click **Pair**: the toolbar pairs with the session that ran the command. With the Chrome extension, enter it in the extension's settings, under your localhost site. You pair once per project.
 3. Annotate your app and click **Send to Claude Code**. The note appears in the session right away, and Claude fixes it.
 
 For notes from the extension's accessibility check, Claude calls `check_accessibility` after its fix: the developer's tab on that page runs the same axe-core rule again and tells Claude which elements pass and which still fail.
