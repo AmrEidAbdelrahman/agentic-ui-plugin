@@ -1,0 +1,42 @@
+{
+  "name": "@agentic-ui-dev-tool/bridge",
+  "version": "0.6.1",
+  "description": "The local bridge between the Agentic UI Chrome extension and your coding agent (Codex, Gemini CLI, Grok, Cursor, Copilot): npx @agentic-ui-dev-tool/bridge setup <agent>.",
+  "type": "module",
+  "bin": {
+    "agentic-ui-bridge": "bridge.mjs"
+  },
+  "files": [
+    "bridge.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "Amr Eid",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AmrEidAbdelrahman/agentic-ui-plugin.git",
+    "directory": "npm"
+  },
+  "homepage": "https://github.com/AmrEidAbdelrahman/agentic-ui-plugin/tree/master/npm#readme",
+  "bugs": {
+    "url": "https://github.com/AmrEidAbdelrahman/agentic-ui-plugin/issues"
+  },
+  "keywords": [
+    "mcp",
+    "coding-agent",
+    "codex",
+    "gemini-cli",
+    "cursor",
+    "copilot",
+    "grok",
+    "ui",
+    "annotations",
+    "chrome-extension",
+    "agentic-ui"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

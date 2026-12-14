@@ -35,7 +35,7 @@ The bridge keeps its state in `.agentic-ui/` at the project root, a folder that 
 Set the agent up once (Node.js 20 or later). This fetches the bridge from this repository, keeps a copy at `~/.agentic-ui/bin/bridge.mjs`, and adds it to the agent's MCP settings:
 
 ```sh
-npx -y github:AmrEidAbdelrahman/agentic-ui-plugin setup codex
+npx -y @agentic-ui-dev-tool/bridge setup codex
 ```
 
 | Agent | Argument | Where it's added |
@@ -51,7 +51,7 @@ Cursor's and VS Code's files use `${userHome}` and `${workspaceFolder}`, so you 
 Then:
 
 1. Restart the agent so it starts the `agentic-ui` server.
-2. Ask the agent to "pair the extension" (or run `node ~/.agentic-ui/bin/bridge.mjs pair` in the project), and enter the code in the extension's settings, under your localhost site.
+2. Ask the agent to "pair the extension" (or run `npx @agentic-ui-dev-tool/bridge pair` in the project), and enter the code in the extension's settings, under your localhost site.
 3. Annotate your app and click **Send to Codex** (the button is named after the agent connected). Ask the agent to "fix my UI notes".
 
 These agents can't be sent notes on their own the way a Claude Code channel can: they pick them up with the `list_pending` and `watch` tools, so say "keep going" and they watch for more. What you write in the extension's side panel reaches them at the end of their next tool result. Their own tool approval prompts stay in the agent; they don't show on the pin.
@@ -61,8 +61,9 @@ Any other MCP client: add a stdio server that runs `node ~/.agentic-ui/bin/bridg
 ## Contents
 
 - `server/bridge.mjs`: the local bridge (MCP server, channel and daemon) in one file
-- `package.json`: makes `npx -y github:AmrEidAbdelrahman/agentic-ui-plugin` run the bridge, for other agents
+- `npm/`: the same bridge as the npm package [`@agentic-ui-dev-tool/bridge`](https://www.npmjs.com/package/@agentic-ui-dev-tool/bridge), for other agents (`npx -y github:AmrEidAbdelrahman/agentic-ui-plugin setup codex` still works too)
+- `package.json`: lets `npx -y github:AmrEidAbdelrahman/agentic-ui-plugin` run the bridge
 - `skills/fix-ui-annotations/`: how Claude handles the notes
 - `commands/pair.md`: `/agentic-ui:pair`
 
-`server/`, `skills/` and `package.json` are built from the Agentic UI source repository. Don't edit them here.
+`server/`, `npm/`, `skills/` and `package.json` are built from the Agentic UI source repository. Don't edit them here.
