@@ -37,7 +37,7 @@ Testers and PMs file annotations from staging with the Chrome extension. Each be
 
 1. Find the issues:
    - For a key such as "fix SHOP-142", read that issue.
-   - For "the open agentic-ui tickets in SHOP", search with JQL: `project = SHOP AND labels = agentic-ui AND statusCategory != Done ORDER BY created ASC`.
+   - For "the open agentic-ui tickets in SHOP", search with JQL: `project = SHOP AND labels = agentic-ui AND statusCategory != Done ORDER BY created ASC`. Skip the ones in a review status (such as "In Review" or "QA"): they are fixed and deployed, waiting for their reporter.
 2. For each issue, take the annotation JSON from the collapsed "Agent context" section of the description. If the description says the JSON was shortened, read the `annotation.json` attachment instead. Look at `screenshot.webp` too if you can read attachments; the selected element is outlined.
 3. Find the code:
    - Use `component.source` and `component.callSite` when they are there (localhost builds).
@@ -45,7 +45,7 @@ Testers and PMs file annotations from staging with the Chrome extension. Each be
 4. If `build.commit` is set, run `git log --oneline <commit>..HEAD -- <file>` for the file you will edit. If it changed since that commit, tell the developer before editing: the tester may have seen older code.
 5. Make the change. Leave it on the current branch; don't commit, push or open a pull request unless the developer asks.
 6. Comment on the issue with what you changed (files and a one-line summary).
-7. Move the issue to the team's review status. The first time, ask the developer which status that is (for example "In Review") and save it in `.agentic-ui/jira.json` as `{ "reviewStatus": "In Review" }`; after that, read it from there. If the transition isn't available, say so and leave the status as it is.
+7. Leave the issue's status as it is. The developer moves it to review from the extension once the fix is deployed, so the reporter checks it on a build that has it.
 8. Finish with a list of issues and what you changed in each.
 
 ## Fixing Azure DevOps work items
@@ -59,7 +59,7 @@ Annotations filed to Azure DevOps become work items tagged `agentic-ui`. Read th
 3. Find the code and check `build.commit` as in steps 3 and 4 for Jira above.
 4. Make the change. Leave it on the current branch; don't commit, push or open a pull request unless the developer asks.
 5. Comment on the work item with what you changed (files and a one-line summary).
-6. Move the work item to the team's review state. The first time, ask the developer which state that is (for example "Resolved") and save it in `.agentic-ui/azure-devops.json` as `{ "reviewState": "Resolved" }`; after that, read it from there. If the state isn't allowed for the work item type, say so and leave it as it is.
+6. Leave the work item's state as it is. The developer moves it to review from the extension once the fix is deployed, so the reporter checks it on a build that has it.
 7. Finish with a list of work items and what you changed in each.
 
 ## Fixing GitHub issues

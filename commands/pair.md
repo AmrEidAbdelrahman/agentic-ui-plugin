@@ -1,5 +1,5 @@
 ---
-description: Pair the Agentic UI Chrome extension with this project
+description: Pair the Agentic UI toolbar (in your dev page) or the Chrome extension with this project
 allowed-tools: mcp__plugin_agentic-ui_agentic-ui__pair_extension
 ---
 
